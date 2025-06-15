@@ -13,7 +13,7 @@ The radius of the circle in which mobs will spawn. Mobs will appear at the heigh
 The distance around the player where mobs cannot spawn. 
 
 ### Mob stat progression
-You don't have to calculate the formulas below, just use the [Analyzer](https://github.com/JrDemiurg/DemisSkyArenaMod/wiki/Home/_edit#analyzer) on the Altar to see the current values.
+You don't have to calculate the formulas below, just use the [Analyzer](https://github.com/JrDemiurg/DemisSkyArenaMod/wiki#analyzer) on the Altar to see the current values.
 * Decrease or increase baseScalingThreshold to decrease or increase "Scaling Starts at Wave"
 * Decrease or increase mobStatGrowthCoefficient to decrease or increase "Avg Stat Growth per 10 Waves"
 ![image](https://github.com/user-attachments/assets/a407b15d-7aac-4f65-a3ad-3462b4add7c8)
