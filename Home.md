@@ -70,6 +70,7 @@ Difficulty levels are divided into groups, each with its own parameters.
 - **statMultiplierIncrease** — how much the mob stat multiplier increases when completing a difficulty level of this group.  
 
 - **rewardLootTable** — the loot table that the player receives upon completing a difficulty level of this group.  
+  If you don’t want to give any reward, set the value to `"minecraft:empty"`.   
 
 - **rewardCount** — how many loot tables will be given to the player.
 
