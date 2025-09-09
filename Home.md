@@ -21,7 +21,7 @@ If you want to leave mobs able to break blocks, specify the value 0.
 The radius around the Altar in which boss health bars will not appear.
 
 ### mobCostRatio: 
-Mobs will primarily spawn if their cost is at least `points / mobCostRatio`. If no suitable mob is found after 5 attempts, a random one will be summoned. 
+Mobs will primarily spawn if their cost is at least `points / mobCostRatio`. If no suitable mob is found after 5 attempts, a random one will be summoned.    
 *Although all mobs appear simultaneously for the player, internally they are selected one by one.  
 For example, if the Altar has 2500 points and a mob worth 250 has already been summoned, the remaining `points` will be 2250.  
 Because of this, weaker mobs can still appear, but only at the very end.  
