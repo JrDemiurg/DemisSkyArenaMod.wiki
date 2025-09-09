@@ -1,70 +1,10 @@
 # Config skyarena.json
 ## Parameter description
-### startingPoints:
-The number of Altar of Battle points at the first difficulty level.
-
-### pointsIncrease:
-The additional number of points gained for each difficulty level beyond the first.
-
 ### mobSpawnRadius:
 The radius of the circle in which mobs will spawn. Mobs will appear at the height of the lower block of the Altar of Battle.
 
 ### spawnDistanceFromPlayer: 
 The distance around the player where mobs cannot spawn. 
-
-### Mob stat progression
-You don't have to calculate the formulas below, just use the [Analyzer](https://github.com/JrDemiurg/DemisSkyArenaMod/wiki#analyzer) on the Altar to see the current values.
-* Decrease or increase baseScalingThreshold to decrease or increase "Scaling Starts at Wave"
-* Decrease or increase mobStatGrowthCoefficient to decrease or increase "Avg Stat Growth per 10 Waves"
-![image](https://github.com/user-attachments/assets/a407b15d-7aac-4f65-a3ad-3462b4add7c8)
-
-### mobCostRatio: 
-Mobs will primarily spawn if their cost is at least `points / mobCostRatio`. If no suitable mob is found after 5 attempts, a random one will be summoned.
-<details> 
-<summary>Details</summary>
-
-*Initially, this mechanic was designed to ensure that strong mobs spawned first and to reduce spam.*  
-*However, it now also plays a role in adjusting the stat progression of mobs.*
-
-</details>
-
-### baseScalingThreshold:
-
-<details> 
-<summary>Details</summary>
-
-Assuming that `baseScalingThreshold `is the cost of the mob. 
-By "`points`" I mean `points = startingPoints + pointsIncrease * (difficultyLevel - 1`).
-
-If `baseScalingThreshold < points / mobCostRatio`, the cost and stats of all mobs will increase by `10% * mobStatGrowthCoefficient` (possibly multiple times) until this condition is no longer met.
-
-*Thus, when the number of points exceeds* `baseScalingThreshold * mobCostRatio`, *difficulty progression will be ensured by increasing the stats of mobs (Health and damage) rather than their quantity.*
-
-*Due to the fact that the cost of mobs increases at the same rate as the points in the Altar of Battle, the share of a specific mob relative to the maximum points remains unchanged. Therefore, the average number of enemies will remain constant as the difficulty levels increase (after* `points > baseScalingThreshold * mobCostRatio`*).*
-
-</details>
-
-### mobStatGrowthCoefficient:
-
-<details> 
-<summary>Details</summary>
-
-The percentage increase in mob stats on average over 10 difficulty levels can be calculated using the formula:
-```
-1000 * pointsIncrease / (baseScalingThreshold * mobCostRatio) * mobStatGrowthCoefficient
-```
-Using this formula, you can calculate how often mobs will receive a stats buff of `10% * mobStatGrowthCoefficient`:
-```
-(baseScalingThreshold * mobCostRatio) / pointsIncrease  / 10
-```
-
-</details>
-
-### squadSpawnChance:
-The chance of spawning a squad. A squad consists of identical mobs to make opponents less chaotic.
-
-### squadSpawnSize: 
-The size of the squad. 
 
 ### battleLossDistance: 
 The distance between the Altar of Battle and the player at which the battle is considered lost.
@@ -72,12 +12,23 @@ The distance between the Altar of Battle and the player at which the battle is c
 ### mobTeleportDistance:
 The distance between the Altar of Battle and a mob at which the mob will be teleported back to a random point in the arena. 
 
-### maxDifficultyLevel:
-Upon reaching this difficulty level, the Altar of Battle can no longer be activated. A value of 0 removes this restriction.
+### mobGriefingProtectionRadius:
+The radius around the Altar in which mobs will not be able to break blocks.   
+If you want to leave mobs able to break blocks, specify the value 0.   
+*Unfortunately the block protection system may not affect some mobs. If you find such, please let me know.*   
+
+### bossBarHideRadius:
+The radius around the Altar in which boss health bars will not appear.
+
+### mobCostRatio: 
+Mobs will primarily spawn if their cost is at least `points / mobCostRatio`. If no suitable mob is found after 5 attempts, a random one will be summoned. 
+*Although all mobs appear simultaneously for the player, internally they are selected one by one.  
+For example, if the Altar has 2500 points and a mob worth 250 has already been summoned, the remaining `points` will be 2250.  
+Because of this, weaker mobs can still appear, but only at the very end.  
+This parameter is intended to reduce excessive spam of weak mobs in the arena.*
 
 ### allowDifficultyReset: 
 If set to true, the difficulty level of the Altar of Battle can be reset to 1 by using a netherite ingot (the item will be consumed). 
-
 
 ### allowWaterAndAirSpawn:
 **If false:**   
@@ -92,47 +43,82 @@ The lower block is not checked, and surrounding blocks must be passable by the p
 **If false:** The block has a single difficulty level shared by all players.   
 **If true:** Each player has their own difficulty level for this block.   
 
-### nightTime:
+### setNight:
 If true: Switches the time to night when the Altar of Battle is activated.
 
-### enableRain: 
+### setRain: 
 If true: Starts rain when the Altar of Battle is activated.
 
-### enableMobItemDrop:
-If false, mobs do not drop items. 
+### disableMobItemDrop:
+If true, mobs do not drop items. 
 
-### reward:
-The loot table, which is the reward for the battle    
-*The keys are in the loot tables.    
-If you want to give out your loot, then you can create your own loot table and specify it.*   
+### startingPoints:
+The number of Altar of Battle points at the first difficulty level.
 
-### rewardIncreaseInterval:
-The number of difficulty levels required to increase the reward amount by 1.  
+### startingStatMultiplier:
+The mob stat multiplier at the first difficulty level.
 
-### mobGriefingProtectionRadius:
-The radius around the Altar in which mobs will not be able to break blocks.   
-If you want to leave mobs able to break blocks, specify the value 0.   
-*Unfortunately the block protection system may not affect some mobs. If you find such, please let me know.*   
+### difficultyLevelRanges:
+Difficulty levels are divided into groups, each with its own parameters.
 
-### mobValues:  
-Contains a list of mobs and their cost   
+- **range** — defines which difficulty levels belong to this group.  
+  These ranges must not overlap between groups.  
+
+- **pointsIncrease** — how many Altar of Battle points are added when completing a difficulty level of this group.  
+
+- **statMultiplierIncrease** — how much the mob stat multiplier increases when completing a difficulty level of this group.  
+
+- **rewardLootTable** — the loot table that the player receives upon completing a difficulty level of this group.  
+
+- **rewardCount** — how many loot tables will be given to the player.
+
+- **mobGroupsUsed** — which mob groups can spawn at difficulty levels of this group.
+
+### mobGroups:
+This config defines groups of mobs that can be referenced in `difficultyLevelRanges.mobGroupsUsed`.
+
+- **squadSpawnChance** — chance for a squad of mobs to spawn instead of a single mob.  
+  In this case, points are spent for each mob in the squad.  
+  This mechanic makes summoned mobs less random.  
+
+- **squadSpawnSize** — how many mobs will be included in the squad.  
+
+- **additionalStatMultiplier** — extra stat multiplier added to the Altar’s current mob stat multiplier.  
+  (Will later be replaced with `statMultiplierCoefficient`).  
+
+- **mobSpawnChance** — chance for a mob from this group to spawn.  
+  Useful for making certain mobs less frequent (e.g. bosses).  
+  Example: at `0.5`, mobs from this group will spawn with 50% chance.  
+  Values above `1` have no effect and do not increase the chance.  
+
+- **mobValues** — contains mob identifiers and their point cost. 
+ 
+*Different groups may include the same mob identifiers.*  
+*If multiple groups are active at a difficulty level, the same mob may appear in the selection pool multiple times (with different `mobValues`, `squadSpawnChance`, `squadSpawnSize`, `additionalStatMultiplier`, and `mobSpawnChance` applied).*  
 *By default, all supported mobs are registered there, you don't have to delete those whose mods aren't installed. Mobs that are not in the game will be filtered out when loading*   
 *You can specify neutral mobs here, as summoned neutral mobs become aggressive towards the player when within 16 blocks.    
 Additionally, mobs will not fight each other since all mobs are added to the same team. However, this does not apply to mobs summoned by other mobs; they may start attacking each other.*   
-
+  
 ### presetWaves:
-Waves specified in presetWaves will have their own:     
-- list of mobs and their number    
-- independent stat multiplier    
-- reward for victory    
-*The number of loot tables is independent of **rewardIncreaseInterval**, so if you want to give out more items you will have to create a new loot table with them.*
+This config defines special “preset waves” that replace the usual mob selection logic.  
+Each entry key (e.g. "1", "2", "5") represents a difficulty level where the preset wave will apply.
+
+- **mobStatMultiplier** — the stat multiplier that will be used instead of the Altar’s current multiplier.  
+
+- **rewardLootTable** — the loot table that will be used instead of the one specified in `difficultyLevelRanges.rewardLootTable`.  
+
+- **rewardCount** — how many loot tables will be given to the player.  
+
+- **mobs** — the exact list of mobs that will spawn at this difficulty level.  
+  These mobs are not tied to Altar points and will always spawn exactly as specified.  
 
 Example presetWaves:
 ```
 "presetWaves": {
         "1": {
           "mobStatMultiplier": 2,
-          "reward": "minecraft:chests/simple_dungeon",
+          "rewardLootTable": "minecraft:chests/simple_dungeon",
+          "rewardCount": 1,
           "mobs": [
             { "type": "minecraft:zombie", "count": 2 },
             { "type": "minecraft:skeleton", "count": 1 }
@@ -140,14 +126,16 @@ Example presetWaves:
         },
         "3": {
           "mobStatMultiplier": 1,
-          "reward": "skyarena:battle_rewards/ice_key",
+          "rewardLootTable": "skyarena:battle_rewards/ice_key",
+          "rewardCount": 1,
           "mobs": [
             { "type": "minecraft:skeleton", "count": 3 }
           ]
         },
         "10": {
           "mobStatMultiplier": 0.5,
-          "reward": "skyarena:battle_rewards/ender_key",
+          "rewardLootTable": "skyarena:battle_rewards/ender_key",
+          "rewardCount": 1,
           "mobs": [
             { "type": "minecraft:warden", "count": 1 }
           ]
