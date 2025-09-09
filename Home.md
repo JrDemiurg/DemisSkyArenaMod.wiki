@@ -187,9 +187,6 @@ When testing the arena, use the command to quickly kill all the enemies
 /kill @e[type=!minecraft:player]
 ```
 
-### Tip:
-I do not recommend using low values for points, for example, `startingPoints = 5` and `alexsmobs:tiger = 1`. The program treats points as integer values, and when scaling the stats of mobs, errors may occur.   
-
 ### Types of Arenas:
 Please include the name of your mod at the beginning of the arena type names to prevent any naming conflicts between different authors, as this could lead to errors (your arena data may be overwritten by another author's arena data).
 
