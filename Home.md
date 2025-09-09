@@ -191,6 +191,8 @@ When testing the arena, use the command to quickly kill all the enemies
 Please include the name of your mod at the beginning of the arena type names to prevent any naming conflicts between different authors, as this could lead to errors (your arena data may be overwritten by another author's arena data).
 
 ## Examples of arenas:
+**This part of the wiki is outdated and will be updated later.**
+
 With **presetWaves** and **maxDifficultyLevel**, you can create small challenges of 1 or several difficulty levels
 ### Tiger arena
 ```
