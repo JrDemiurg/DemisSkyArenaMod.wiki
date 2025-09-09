@@ -155,7 +155,7 @@ Contains a list of trophies, their cooldown times, and the effects with their du
 
 ## Setting up the Altar of Battle
 ### Bedrock:
-To switch between the types of arenas stored in skyarena.json, click on the Altar of Battle with Bedrock, and at the bottom, you will see a label with the current arena.
+To switch between the types of arenas stored in skyarena.json, click on the Altar of Battle with Bedrock, and at the bottom, you will see a label with the current arena.   
 ![image](https://github.com/user-attachments/assets/4371541b-faf6-4c5b-9c5b-d52b23a140a2)
 
 ### Music Disc:
