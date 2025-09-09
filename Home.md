@@ -53,7 +53,8 @@ If true: Starts rain when the Altar of Battle is activated.
 If true, mobs do not drop items. 
 
 ### startingPoints:
-The number of Altar of Battle points at the first difficulty level.
+The number of Altar of Battle points at the first difficulty level.   
+These points are the resource spent to summon mobs.   
 
 ### startingStatMultiplier:
 The mob stat multiplier at the first difficulty level.
