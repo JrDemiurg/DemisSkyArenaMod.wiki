@@ -106,6 +106,7 @@ This config defines special “preset waves” that replace the usual mob select
 Each entry key (e.g. "1", "2", "5") represents a difficulty level where the preset wave will apply.
 
 - **mobStatMultiplier** — the stat multiplier that will be used instead of the Altar’s current multiplier.  
+  If set to `0`, the current arena StatMultiplier will be used.
 
 - **rewardLootTable** — the loot table that will be used instead of the one specified in `difficultyLevelRanges.rewardLootTable`.  
 
