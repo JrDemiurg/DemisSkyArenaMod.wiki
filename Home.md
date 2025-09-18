@@ -285,7 +285,7 @@ Please include the name of your mod at the beginning of the arena type names to 
       }
     }
 ```
-### Example with miniboss
+### Example with a miniboss
 ```
     "your_mod_arena_with_miniboss": {
       "mobSpawnRadius": 36,
@@ -528,7 +528,7 @@ Please include the name of your mod at the beginning of the arena type names to 
       }
     }
 ```  
-### Example boss rush
+### Example of a boss rush 
 ```
     "your_mod_arena_boss_rush": {
       "mobSpawnRadius": 36,
