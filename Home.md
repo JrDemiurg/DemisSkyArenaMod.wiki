@@ -213,6 +213,13 @@ When testing the arena, use the command to quickly kill all the enemies
 /kill @e[type=!minecraft:player]
 ```
 
+### Tip:
+Always check that `{}`, `[]`, and commas are placed correctly.  
+For easier editing and validation of JSON files, use tools like **Notepad++** or **Visual Studio Code**.  
+
+Even a small punctuation error may cause the arena to stop working, fail to load from file,  
+not save between game sessions, or even prevent you from entering the world.  
+
 ### Types of Arenas:
 Please include the name of your mod at the beginning of the arena type names to prevent any naming conflicts between different authors, as this could lead to errors (your arena data may be overwritten by another author's arena data).
 
