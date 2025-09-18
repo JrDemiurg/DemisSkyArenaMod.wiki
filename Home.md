@@ -52,6 +52,32 @@ If true: Starts rain when the Altar of Battle is activated.
 ### disableMobItemDrop:
 If true, mobs do not drop items. 
 
+### resetDifficultyOnDefeat:   
+If set to `true`, the difficulty level will reset to 1 when the player is defeated.  
+
+### autoWaveRun:
+If set to `true`, waves will automatically end once all enemies are defeated  
+and the next wave will automatically begin after a 5-second delay.  
+
+*It is recommended to use this together with `resetDifficultyOnDefeat = true`.  
+This allows you to create challenges where the player must complete X waves in a row, or a boss rush mode.*  
+
+### pointsCoefficientPer1000BlocksFromWorldCenter:
+Multiplier applied to the Altar’s points for every 1000 blocks of distance from the world center.  
+For example, with a value of `0.01` (1%), at a distance of 10,000 blocks the Altar’s points will be increased by 10%.  
+This affects the **final calculated points**, after taking into account the number of completed waves.  
+
+### statMultiplierCoefficientPer1000BlocksFromWorldCenter:
+Multiplier applied to the Altar’s statMultiplier for every 1000 blocks of distance from the world center.  
+This affects the **final calculated statMultiplier**, after taking into account the number of completed waves.  
+Also applies to `mobStatMultiplier` values from `presetWaves`.  
+
+### lootTableCountCoefficientPer1000BlocksFromWorldCenter:
+Multiplier applied to the number of loot tables for every 1000 blocks of distance from the world center.  
+Also affects `rewardCount` values from `presetWaves`.  
+If the final value is fractional (e.g. `1.35`), the player is guaranteed to receive 1 loot table,  
+with a 35% chance to receive one more.
+
 ### startingPoints:
 The number of Altar of Battle points at the first difficulty level.   
 These points are the resource spent to summon mobs.   
@@ -85,8 +111,7 @@ This config defines groups of mobs that can be referenced in `difficultyLevelRan
 
 - **squadSpawnSize** — how many mobs will be included in the squad.  
 
-- **additionalStatMultiplier** — extra stat multiplier added to the Altar’s current mob stat multiplier.  
-  (Will later be replaced with `statMultiplierCoefficient`).  
+- **statMultiplierCoefficient** — coefficient that multiplies the mob’s stats in addition to the Altar’s current mob stat multiplier.
 
 - **mobSpawnChance** — chance for a mob from this group to spawn.  
   Useful for making certain mobs less frequent (e.g. bosses).  
