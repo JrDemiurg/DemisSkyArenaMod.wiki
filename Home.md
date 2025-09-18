@@ -180,6 +180,18 @@ Contains a list of keys and the loot tables they unlock when used on a chest.
 Contains a list of trophies, their cooldown times, and the effects with their duration and level that they apply.
 
 ## Setting up the Altar of Battle
+### Unused configs:
+Some configs are not specified in every arena, for example:  
+`resetDifficultyOnDefeat`, `autoWaveRun`, `pointsCoefficientPer1000BlocksFromWorldCenter`,  
+`statMultiplierCoefficientPer1000BlocksFromWorldCenter`, `lootTableCountCoefficientPer1000BlocksFromWorldCenter`, and `presetWaves`.  
+
+Even if they are not listed, their values are still read:  
+- Boolean parameters default to `false`.  
+- Numeric parameters default to `0`.  
+
+They were removed from defaults because they are not used in most cases, but you can add them to your arena if needed.  
+You can write them yourself, or simply copy them from the example arenas below if you want to avoid mistakes.   
+
 ### Max Difficulty Level:
 You can limit the arena to a maximum number of difficulty levels — for example, to create a short local challenge of 1 or 3 waves.  
 If the current difficulty level is not defined in `difficultyLevelRanges` or `presetWaves`, the arena will be considered completed.  
