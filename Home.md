@@ -217,90 +217,91 @@ When testing the arena, use the command to quickly kill all the enemies
 Please include the name of your mod at the beginning of the arena type names to prevent any naming conflicts between different authors, as this could lead to errors (your arena data may be overwritten by another author's arena data).
 
 ## Examples of arenas:
-**This part of the wiki is outdated and will be updated later.**
 
-With **presetWaves** and **maxDifficultyLevel**, you can create small challenges of 1 or several difficulty levels
-### Tiger arena
+### Example with only preset waves
 ```
-"your_mod_tiger_arena": {
-      "startingPoints": 500,
-      "pointsIncrease": 100,
-      "mobSpawnRadius": 20,
-      "spawnDistanceFromPlayer": 7,
+    "your_mod_arena_with_only_preset_waves": {
+      "mobSpawnRadius": 36,
+      "spawnDistanceFromPlayer": 18,
+      "battleLossDistance": 60,
+      "mobTeleportDistance": 50,
+      "mobGriefingProtectionRadius": 60,
+      "bossBarHideRadius": 60,
       "mobCostRatio": 20,
-      "baseScalingThreshold": 120,
-      "mobStatGrowthCoefficient": 1.0,
-      "squadSpawnChance": 0.35,
-      "squadSpawnSize": 3,
-      "battleLossDistance": 30,
-      "mobTeleportDistance": 30,
-      "maxDifficultyLevel": 3,
       "allowDifficultyReset": true,
-      "allowWaterAndAirSpawn": true,
+      "allowWaterAndAirSpawn": false,
       "individualPlayerStats": true,
-      "nightTime": false,
-      "enableRain": false,
-      "enableMobItemDrop": false,
-      "reward": "skyarena:battle_rewards/ice_key",
-      "rewardIncreaseInterval": 10,
-      "mobGriefingProtectionRadius": 0,
-      "mobValues": {
+      "setNight": true,
+      "setRain": false,
+      "disableMobItemDrop": true,
+      "startingPoints": 500,
+      "startingStatMultiplier": 1.0,
+      "difficultyLevelRanges": [
+
+      ],
+      "mobGroups": {
+
       },
       "presetWaves": {
         "1": {
-          "mobStatMultiplier": 1,
-          "reward": "your_mod:arena/tiger_arena_reward_1",
+          "mobStatMultiplier": 2,
+          "rewardLootTable": "minecraft:chests/simple_dungeon",
+          "rewardCount": 1,
           "mobs": [
-            { "type": "alexsmobs:tiger", "count": 3 }
+            { "type": "minecraft:zombie", "count": 2 },
+            { "type": "minecraft:skeleton", "count": 1 }
           ]
         },
         "2": {
-          "mobStatMultiplier": 2,
-          "reward": "your_mod:arena/tiger_arena_reward_2",
+          "mobStatMultiplier": 1,
+          "rewardLootTable": "skyarena:battle_rewards/ice_key",
+          "rewardCount": 1,
           "mobs": [
-            { "type": "alexsmobs:tiger", "count": 3 }
+            { "type": "minecraft:skeleton", "count": 3 },
+            { "type": "minecraft:witch", "count": 3 },
+            { "type": "minecraft:zombie", "count": 3 }
           ]
         },
         "3": {
-          "mobStatMultiplier": 3,
-          "reward": "your_mod:arena/tiger_arena_reward_3",
+          "mobStatMultiplier": 0.5,
+          "rewardLootTable": "skyarena:battle_rewards/ender_key",
+          "rewardCount": 1,
           "mobs": [
-            { "type": "alexsmobs:tiger", "count": 3 }
+            { "type": "minecraft:warden", "count": 1 }
           ]
         }
       }
     }
 ```
-### Kobolediator arena
+### Example with miniboss
 ```
-"your_mod_kobolediator_arena": {
-      "startingPoints": 500,
-      "pointsIncrease": 100,
-      "mobSpawnRadius": 20,
-      "spawnDistanceFromPlayer": 10,
+    "your_mod_arena_with_miniboss": {
+      "mobSpawnRadius": 36,
+      "spawnDistanceFromPlayer": 18,
+      "battleLossDistance": 60,
+      "mobTeleportDistance": 50,
+      "mobGriefingProtectionRadius": 60,
+      "bossBarHideRadius": 60,
       "mobCostRatio": 20,
-      "baseScalingThreshold": 120,
-      "mobStatGrowthCoefficient": 1.0,
-      "squadSpawnChance": 0.35,
-      "squadSpawnSize": 3,
-      "battleLossDistance": 35,
-      "mobTeleportDistance": 35,
-      "maxDifficultyLevel": 1,
       "allowDifficultyReset": true,
-      "allowWaterAndAirSpawn": true,
+      "allowWaterAndAirSpawn": false,
       "individualPlayerStats": true,
-      "nightTime": false,
-      "enableRain": false,
-      "enableMobItemDrop": false,
-      "reward": "skyarena:battle_rewards/ice_key",
-      "rewardIncreaseInterval": 10,
-      "mobGriefingProtectionRadius": 35,
-      "mobValues": {
+      "setNight": true,
+      "setRain": false,
+      "disableMobItemDrop": true,
+      "startingPoints": 500,
+      "startingStatMultiplier": 1.0,
+      "difficultyLevelRanges": [
+
+      ],
+      "mobGroups": {
+
       },
       "presetWaves": {
         "1": {
-          "mobStatMultiplier": 2,
-          "reward": "your_mod:arena/kobolediator_arena_reward",
+          "mobStatMultiplier": 1,
+          "rewardLootTable": "skyarena:battle_rewards/ender_key",
+          "rewardCount": 1,
           "mobs": [
             { "type": "cataclysm:kobolediator", "count": 1 }
           ]
@@ -309,137 +310,279 @@ With **presetWaves** and **maxDifficultyLevel**, you can create small challenges
     }
 ```
 
-### Arena with bosses
-Or you can place bosses on key difficulty levels
+### Example with preset waves and difficulty level ranges
 ```
-"your_mod_some_arena": {
-      "startingPoints": 500,
-      "pointsIncrease": 100,
+    "your_mod_arena_with_preset_waves_and_difficulty_level_ranges": {
       "mobSpawnRadius": 36,
       "spawnDistanceFromPlayer": 18,
-      "mobCostRatio": 20,
-      "baseScalingThreshold": 120,
-      "mobStatGrowthCoefficient": 1.0,
-      "squadSpawnChance": 0.35,
-      "squadSpawnSize": 3,
       "battleLossDistance": 60,
       "mobTeleportDistance": 50,
-      "maxDifficultyLevel": 0,
+      "mobGriefingProtectionRadius": 60,
+      "bossBarHideRadius": 60,
+      "mobCostRatio": 20,
       "allowDifficultyReset": true,
       "allowWaterAndAirSpawn": false,
       "individualPlayerStats": true,
-      "nightTime": true,
-      "enableRain": false,
-      "enableMobItemDrop": false,
-      "reward": "skyarena:battle_rewards/ice_key",
-      "rewardIncreaseInterval": 10,
-      "mobGriefingProtectionRadius": 50,
-      "mobValues": {
-        "minecraft:zombie": 20,
-        "minecraft:skeleton": 30,
-        "minecraft:blaze": 40,
-        "minecraft:evoker": 80,
-        "minecraft:illusioner": 45,
-        "minecraft:slime": 20,
-        "minecraft:magma_cube": 25,
-        "minecraft:zombified_piglin": 35,
-        "minecraft:ravager": 150
+      "setNight": true,
+      "setRain": false,
+      "disableMobItemDrop": true,
+      "startingPoints": 500,
+      "startingStatMultiplier": 1.0,
+      "difficultyLevelRanges": [
+        {
+          "range": [1, 20],
+          "pointsIncrease": 100,
+          "statMultiplierIncrease": 0.0,
+          "rewardLootTable": "skyarena:battle_rewards/ice_key",
+          "rewardCount": 1,
+          "mobGroupsUsed": ["common", "elite"]
+        },
+        {
+          "range": [21, 9999],
+          "pointsIncrease": 0,
+          "statMultiplierIncrease": 0.05,
+          "rewardLootTable": "skyarena:battle_rewards/ice_key",
+          "rewardCount": 2,
+          "mobGroupsUsed": ["common", "elite", "minibosses"]
+        }
+      ],
+      "mobGroups": {
+        "common": {
+          "squadSpawnChance": 0.5,
+          "squadSpawnSize": 5,
+          "statMultiplierCoefficient": 1.0,
+          "mobSpawnChance": 1,
+          "mobValues": {
+            "minecraft:zombie": 20,
+            "minecraft:slime": 20,
+            "minecraft:magma_cube": 25,
+            "minecraft:husk": 25,
+            "minecraft:skeleton": 30,
+            "minecraft:witch": 30
+          }
+        },
+        "elite": {
+          "squadSpawnChance": 0.35,
+          "squadSpawnSize": 3,
+          "statMultiplierCoefficient": 1.0,
+          "mobSpawnChance": 1,
+          "mobValues": {
+            "minecraft:evoker": 80,
+            "minecraft:ravager": 130,
+            "born_in_chaos_v1:felsteed": 80,
+            "born_in_chaos_v1:fallen_chaos_knight": 80,
+            "born_in_chaos_v1:zombie_bruiser": 80,
+            "born_in_chaos_v1:skeleton_thrasher": 90,
+            "born_in_chaos_v1:nightmare_stalker": 120,
+            "born_in_chaos_v1:supreme_bonescaller": 160
+          }
+        },
+        "minibosses": {
+          "squadSpawnChance": 0.35,
+          "squadSpawnSize": 2,
+          "statMultiplierCoefficient": 1.0,
+          "mobSpawnChance": 1,
+          "mobValues": {
+            "born_in_chaos_v1:mother_spider": 170,
+            "born_in_chaos_v1:dire_hound_leader": 200,
+            "born_in_chaos_v1:lifestealer_true_form": 250,
+            "born_in_chaos_v1:missioner": 250
+          }
+        }
       },
       "presetWaves": {
         "10": {
-          "mobStatMultiplier": 1,
-          "reward": "your_mod:arena/some_arena_boss_reward_1",
+          "mobStatMultiplier": 0.5,
+          "rewardLootTable": "minecraft:chests/simple_dungeon",
+          "rewardCount": 1,
           "mobs": [
-            { "type": "some_mod:some_boss_1", "count": 1 }
+            { "type": "minecraft:warden", "count": 1 }
           ]
         },
         "20": {
-          "mobStatMultiplier": 1,
-          "reward": "your_mod:arena/some_arena_boss_reward_2",
+          "mobStatMultiplier": 0,
+          "rewardLootTable": "skyarena:battle_rewards/ice_key",
+          "rewardCount": 1,
           "mobs": [
-            { "type": "some_mod:some_boss_2", "count": 1 }
+            { "type": "minecraft:wither", "count": 1 }
           ]
         },
         "30": {
-          "mobStatMultiplier": 1.4,
-          "reward": "your_mod:arena/some_arena_boss_reward_3",
+          "mobStatMultiplier": 0,
+          "rewardLootTable": "skyarena:battle_rewards/ender_key",
+          "rewardCount": 1,
           "mobs": [
-            { "type": "some_mod:some_boss_3", "count": 1 }
-          ]
-        },
-        "40": {
-          "mobStatMultiplier": 1.8,
-          "reward": "your_mod:arena/some_arena_boss_reward_4",
-          "mobs": [
-            { "type": "some_mod:some_boss_4", "count": 1 }
+            { "type": "minecraft:ender_dragon", "count": 1 }
           ]
         }
       }
     }
 ```
 
-### Boss rush arena
+### Example with auto waves and coefficients per blocks
 ```
-"your_mod_boss_rush_arena": {
-      "startingPoints": 500,
-      "pointsIncrease": 100,
+    "your_mod_arena_with_auto_waves_and_coefficients_per_blocks": {
+      "example_with_auto_waves_and_coefficients_per_blocks": {
       "mobSpawnRadius": 36,
       "spawnDistanceFromPlayer": 18,
-      "mobCostRatio": 1,
-      "baseScalingThreshold": 500,
-      "mobStatGrowthCoefficient": 1.0,
-      "squadSpawnChance": 0.35,
-      "squadSpawnSize": 3,
       "battleLossDistance": 60,
       "mobTeleportDistance": 50,
-      "maxDifficultyLevel": 0,
+      "mobGriefingProtectionRadius": 60,
+      "bossBarHideRadius": 60,
+      "mobCostRatio": 20,
       "allowDifficultyReset": true,
       "allowWaterAndAirSpawn": false,
       "individualPlayerStats": true,
-      "nightTime": true,
-      "enableRain": false,
-      "enableMobItemDrop": false,
-      "reward": "skyarena:battle_rewards/ice_key",
-      "rewardIncreaseInterval": 4,
-      "mobGriefingProtectionRadius": 50,
-      "mobValues": {
-        "some_mod:some_boss_1": 500,
-        "some_mod:some_boss_2": 500,
-        "some_mod:some_boss_3": 500,
-        "some_mod:some_boss_4": 500
+      "setNight": true,
+      "setRain": false,
+      "disableMobItemDrop": true,
+      "resetDifficultyOnDefeat": true,
+      "autoWaveRun": true,
+      "startingPoints": 500,
+      "startingStatMultiplier": 1.0,
+      "pointsCoefficientPer1000BlocksFromWorldCenter": 0.01,
+      "statMultiplierCoefficientPer1000BlocksFromWorldCenter": 0.01,
+      "lootTableCountCoefficientPer1000BlocksFromWorldCenter": 0.015,
+      "difficultyLevelRanges": [
+        {
+          "range": [1, 2],
+          "pointsIncrease": 200,
+          "statMultiplierIncrease": 0.0,
+          "rewardLootTable": "skyarena:battle_rewards/ice_key",
+          "rewardCount": 1,
+          "mobGroupsUsed": ["common"]
+        },
+        {
+          "range": [3, 5],
+          "pointsIncrease": 200,
+          "statMultiplierIncrease": 0.0,
+          "rewardLootTable": "skyarena:battle_rewards/ice_key",
+          "rewardCount": 2,
+          "mobGroupsUsed": ["common", "elite"]
+        },
+        {
+          "range": [6, 9],
+          "pointsIncrease": 0,
+          "statMultiplierIncrease": 0.10,
+          "rewardLootTable": "skyarena:battle_rewards/ice_key",
+          "rewardCount": 3,
+          "mobGroupsUsed": ["common", "elite", "minibosses"]
+        }
+      ],
+      "mobGroups": {
+        "common": {
+          "squadSpawnChance": 0.5,
+          "squadSpawnSize": 5,
+          "statMultiplierCoefficient": 1.0,
+          "mobSpawnChance": 1,
+          "mobValues": {
+            "minecraft:zombie": 20,
+            "minecraft:slime": 20,
+            "minecraft:magma_cube": 25
+          }
+        },
+        "elite": {
+          "squadSpawnChance": 0.35,
+          "squadSpawnSize": 3,
+          "statMultiplierCoefficient": 1.0,
+          "mobSpawnChance": 1,
+          "mobValues": {
+            "minecraft:evoker": 80,
+            "minecraft:ravager": 130,
+            "born_in_chaos_v1:felsteed": 80
+          }
+        },
+        "minibosses": {
+          "squadSpawnChance": 0.35,
+          "squadSpawnSize": 2,
+          "statMultiplierCoefficient": 1.0,
+          "mobSpawnChance": 1,
+          "mobValues": {
+            "born_in_chaos_v1:mother_spider": 170,
+            "born_in_chaos_v1:dire_hound_leader": 200,
+            "born_in_chaos_v1:lifestealer_true_form": 250
+          }
+        }
       },
       "presetWaves": {
-        "1": {
+        "10": {
           "mobStatMultiplier": 1,
-          "reward": "your_mod:arena/some_arena_boss_reward_1",
+          "rewardLootTable": "skyarena:battle_rewards/ender_key",
+          "rewardCount": 1,
           "mobs": [
-            { "type": "some_mod:some_boss_1", "count": 1 }
-          ]
-        },
-        "2": {
-          "mobStatMultiplier": 1.2,
-          "reward": "your_mod:arena/some_arena_boss_reward_2",
-          "mobs": [
-            { "type": "some_mod:some_boss_2", "count": 1 }
-          ]
-        },
-        "3": {
-          "mobStatMultiplier": 1.4,
-          "reward": "your_mod:arena/some_arena_boss_reward_3",
-          "mobs": [
-            { "type": "some_mod:some_boss_3", "count": 1 }
-          ]
-        },
-        "4": {
-          "mobStatMultiplier": 1.6,
-          "reward": "your_mod:arena/some_arena_boss_reward_4",
-          "mobs": [
-            { "type": "some_mod:some_boss_4", "count": 1 }
+            { "type": "minecraft:warden", "count": 1 }
           ]
         }
       }
     }
+```  
+### Example boss rush
 ```
-That said, there is no limit on the maximum difficulty level in this arena.   
-When the preset waves finish, 1 random boss from mobValues will appear on each next wave.   
-At the same time for each passed difficulty level his stats will be increased by 20%    
+    "your_mod_arena_boss_rush": {
+      "mobSpawnRadius": 36,
+      "spawnDistanceFromPlayer": 18,
+      "battleLossDistance": 60,
+      "mobTeleportDistance": 50,
+      "mobGriefingProtectionRadius": 60,
+      "bossBarHideRadius": 60,
+      "mobCostRatio": 20,
+      "allowDifficultyReset": true,
+      "allowWaterAndAirSpawn": false,
+      "individualPlayerStats": true,
+      "setNight": true,
+      "setRain": false,
+      "disableMobItemDrop": true,
+      "resetDifficultyOnDefeat": true,
+      "autoWaveRun": true,
+      "startingPoints": 500,
+      "startingStatMultiplier": 1.0,
+      "difficultyLevelRanges": [
+
+      ],
+      "mobGroups": {
+
+      },
+      "presetWaves": {
+        "1": {
+          "mobStatMultiplier": 1,
+          "rewardLootTable": "skyarena:battle_rewards/ender_key",
+          "rewardCount": 1,
+          "mobs": [
+            { "type": "cataclysm:the_harbinger", "count": 1 }
+          ]
+        },
+        "2": {
+          "mobStatMultiplier": 1,
+          "rewardLootTable": "skyarena:battle_rewards/ender_key",
+          "rewardCount": 1,
+          "mobs": [
+            { "type": "cataclysm:netherite_monstrosity", "count": 1 }
+          ]
+        },
+        "3": {
+          "mobStatMultiplier": 1,
+          "rewardLootTable": "skyarena:battle_rewards/ender_key",
+          "rewardCount": 1,
+          "mobs": [
+            { "type": "cataclysm:ignis", "count": 1 }
+          ]
+        },
+        "4": {
+          "mobStatMultiplier": 1,
+          "rewardLootTable": "skyarena:battle_rewards/ender_key",
+          "rewardCount": 1,
+          "mobs": [
+            { "type": "cataclysm:ender_guardian", "count": 1 }
+          ]
+        },
+        "5": {
+          "mobStatMultiplier": 1,
+          "rewardLootTable": "skyarena:battle_rewards/ender_key",
+          "rewardCount": 1,
+          "mobs": [
+            { "type": "cataclysm:ancient_remnant", "count": 1 }
+          ]
+        }
+      }
+    }
+```  
