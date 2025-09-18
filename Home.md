@@ -183,8 +183,7 @@ Contains a list of trophies, their cooldown times, and the effects with their du
 ### Max Difficulty Level:
 You can limit the arena to a maximum number of difficulty levels — for example, to create a short local challenge of 1 or 3 waves.  
 If the current difficulty level is not defined in `difficultyLevelRanges` or `presetWaves`, the arena will be considered completed.  
-When interacting with a completed arena, the player will receive the message  
-"Your battle ends here" or "Seek battles elsewhere".   
+When interacting with a completed arena, the player will receive the message "Your battle ends here" or "Seek battles elsewhere".   
 
 ### Bedrock:
 To switch between the types of arenas stored in skyarena.json, click on the Altar of Battle with Bedrock, and at the bottom, you will see a label with the current arena.   
