@@ -17,6 +17,19 @@ The radius around the Altar in which mobs will not be able to break blocks.
 If you want to leave mobs able to break blocks, specify the value 0.   
 *Unfortunately the block protection system may not affect some mobs. If you find such, please let me know.*   
 
+### fullProtectionRadius:
+The radius around the Altar in which all blocks become immutable.  
+Neither players nor mobs can break or place blocks within this area.  
+Mechanisms (e.g. pistons) will stop working, and fluids will stop flowing.  
+
+If `fullProtectionRadius` is not `0` and `mobGriefingProtectionRadius` is smaller than `fullProtectionRadius`,  
+then `mobGriefingProtectionRadius` will be set equal to `fullProtectionRadius`.  
+
+*This config ensures that the arena cannot be broken or turned into a farm.  
+To break the Altar or edit the arena, you must either set `fullProtectionRadius` of the current arena to `0`,  
+or switch to another arena type with `fullProtectionRadius = 0`.*  
+
+
 ### bossBarHideRadius:
 The radius around the Altar in which boss health bars will not appear.
 
